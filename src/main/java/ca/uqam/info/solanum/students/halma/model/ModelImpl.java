@@ -1,0 +1,113 @@
+package ca.uqam.info.solanum.students.halma.model;
+
+import ca.uqam.info.solanum.inf2050.f24halma.model.*;
+
+import java.util.*;
+
+/**
+ * This class manage the game state, including player information, the game board
+ * and player field.
+ */
+public class ModelImpl implements Model, ModelReadOnly {
+
+    private final String[] playersName;
+    private final int currentPlayer;
+    private final Board board;
+    private final List<List<Field>> playerFields;
+    private final int numPlayers;
+    private final int baseSize;
+
+    /**
+     * Initilaize the parameters to construct a new game model including the board,
+     * the player fields and sets the starting player
+     *
+     * @param baseSize this integer reprensent the size of a side of the hexagon inside the star
+     * @param players Is a list of all the name of the players
+     */
+    public ModelImpl(int baseSize, String[] players) {
+        this.playersName = players;
+        this.numPlayers = players.length;
+        this.baseSize = baseSize;
+        this.currentPlayer = 0;
+        this.board = new BoardImpl(baseSize, numPlayers);
+        this.playerFields = initializePlayersField();
+    }
+
+    /**
+     * Create a list of starting field per player
+     *
+     * @return A list (of list) of all homeField per player
+     */
+    private List<List<Field>> initializePlayersField() {
+        List<List<Field>> field = new ArrayList<>();
+        for (int i = 0; i < playersName.length; i++) {
+            field.add(new ArrayList<>(board.getHomeFieldsForPlayer(i)) {
+            });
+        }
+        return field;
+    }
+
+    @Override
+    public String[] getPlayerNames() {
+        return playersName.clone();
+    }
+
+    @Override
+    public Set<Field> getPlayerFields(int playerIndex) {
+        return Set.copyOf(playerFields.get(playerIndex));
+    }
+
+    @Override
+    public int getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+    @Override
+    public Board getBoard() {
+        return board;
+    }
+
+    @Override
+    public boolean isClear(Field field) throws FieldException {
+        if (!board.getAllFields().contains(field)) {
+            throw new FieldException("Case invalide");
+        }
+
+        for (List<Field> champs : playerFields) {
+            if (champs.contains(field)) {
+                return false;
+            }
+        }
+        return true;
+    }
+//****************************Methodes_Extension_Model A Ne pa coder ***********************************//
+    @Override
+    public void occupyField(int i, Field field) throws FieldException {
+
+    }
+
+    @Override
+    public void clearField(Field field) throws FieldException {
+
+    }
+
+    @Override
+    public void setCurrentPlayer(int i) {
+
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ModelImpl model = (ModelImpl) obj;
+        return baseSize == model.baseSize && Arrays.equals(playersName, model.playersName);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hash(baseSize);
+        result = 31 * result + Arrays.hashCode(playersName);
+        return result;
+    }
+}
