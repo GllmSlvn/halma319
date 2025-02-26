@@ -11,19 +11,20 @@ import ca.uqam.info.solanum.students.halma.model.ModelImpl;
  */
 public class StarModelFactory implements ModelFactory {
 
-    /**
-     * Default constructor
-     */
-    public StarModelFactory() {};
+  /**
+   * Default constructor.
+   */
+  public StarModelFactory() {
+  }
 
-    @Override
-    public Model createModel(int baseSize, String[] players) {
-        if(baseSize <= 0){
-            throw new ModelInitializationException("the size should be greater than 0");
-        }
-        if (players.length != 3 && players.length != 6) {
-            throw new ModelInitializationException("the number of player should be 3 or 6.");
-        }
-        return new ModelImpl(baseSize, players);
+  @Override
+  public Model createModel(int baseSize, String[] players) {
+    if (baseSize <= 0) {
+      throw new ModelInitializationException("the size should be greater than 0");
     }
+    if (players.length != 3 && players.length != 6) {
+      throw new ModelInitializationException("the number of player should be 3 or 6.");
+    }
+    return new ModelImpl(baseSize, players);
+  }
 }
