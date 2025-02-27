@@ -33,7 +33,7 @@
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmatests</artifactId>
-            <version>f25-1.3-tp1-regressed</version>
+            <version>f25-1.3-tp1</version>
             <scope>test</scope>
         </dependency>
 
