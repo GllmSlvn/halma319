@@ -11,19 +11,16 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-
 /**
  * This class manage the game state, including player information, the game board and player field.
  */
 public class ModelImpl implements Model, ModelReadOnly {
-
   private final String[] playersName;
-  private final int currentPlayer;
+  private int currentPlayer;
   private final Board board;
   private final List<List<Field>> playerFields;
   private final int numPlayers;
   private final int baseSize;
-
 
   /**
    * Initialize the parameters to construct a new game model including the board, the player fields
@@ -80,7 +77,6 @@ public class ModelImpl implements Model, ModelReadOnly {
     if (!board.getAllFields().contains(field)) {
       throw new FieldException("Case invalid");
     }
-
     for (List<Field> champs : playerFields) {
       if (champs.contains(field)) {
         return false;
@@ -92,17 +88,15 @@ public class ModelImpl implements Model, ModelReadOnly {
   //****************************Methods_Extension_Model A Ne pa coder ***************************//
   @Override
   public void occupyField(int i, Field field) throws FieldException {
-
   }
 
   @Override
   public void clearField(Field field) throws FieldException {
-
   }
 
   @Override
-  public void setCurrentPlayer(int i) {
-
+  public void setCurrentPlayer(int currentPlayer) {
+    this.currentPlayer = currentPlayer;
   }
 
   @Override

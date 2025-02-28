@@ -9,9 +9,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-
-
-
 /**
  * This class is responsible for creating a star-shaped board.
  * The board is filled with fields in the correct positions and initialized
@@ -44,31 +41,25 @@ public class BoardImpl implements Board {
    */
   private Set<Field> initializeBoard() {
     Set<Field> fields = new HashSet<>();
-
     int parity = (baseSize % 2 == 0) ? 0 : 1;
     int width = 4 * baseSize + 1;
     int height = 6 * baseSize + 1;
     int center = height / 2;
-
     boolean isValidA;
     boolean isValidB;
     boolean isPlayableA;
     boolean isPlayableB;
-
     for (int y = 0; y <= center; y++) {
       int indexUp = center - y;
       int indexDown = center + y;
       int offset = (y % 2 != 0) ? 1 : 0;
-
       isValidA = true;
       isValidB = (y % 2 == parity);
-
       for (int x = offset; x < width; x++) {
         isPlayableA = false;
         isPlayableB = false;
         Field fieldUp = new Field(x, indexUp);
         Field fieldDown = new Field(x, indexDown);
-
         if (x >= y && x < baseSize * 3 + 1) {
           if (isValidA) {
             if (!fields.contains(fieldUp)) {
@@ -81,7 +72,6 @@ public class BoardImpl implements Board {
           }
           isValidA = !isValidA;
         }
-
         if (x >= baseSize && x < width - y) {
           if (isValidB) {
             if (!fields.contains(fieldUp)) {
@@ -104,16 +94,13 @@ public class BoardImpl implements Board {
         }
       }
     }
-
     List<Field> sortedFields = new ArrayList<>(fields);
     sortedFields.sort((f1, f2) -> {
-
       if (f1.y() != f2.y()) {
         return Integer.compare(f1.y(), f2.y());
       }
       return Integer.compare(f1.x(), f2.x());
     });
-
     return new LinkedHashSet<>(sortedFields);
   }
 
@@ -125,14 +112,11 @@ public class BoardImpl implements Board {
   @Override
   public Set<Field> getHomeFieldsForPlayer(int player) {
     Set<Field> playerHomeFields = new HashSet<>();
-
     int width = 4 * baseSize + 1;
     int height = 6 * baseSize + 1;
     int centerX = (width - 1) / 2;
     int centerY = (height - 1) / 2;
-
     for (Field f : homeFields) {
-
       if ((player == 3 && f.y() < centerY - baseSize && f.x() < centerX) // Top Left
           || (player == 1 && f.y() < centerY - baseSize && f.x() > centerX)  // Top right
           || (player == 5 && f.y() > centerY + baseSize && f.x() < centerX)  // Bottom left
@@ -142,7 +126,6 @@ public class BoardImpl implements Board {
         playerHomeFields.add(f);
       }
     }
-
     return playerHomeFields;
   }
 
@@ -156,7 +139,6 @@ public class BoardImpl implements Board {
     // Goals are located on the opposite side of the starting point.
     return getHomeFieldsForPlayer((player + numPlayers / 2) % numPlayers);
   }
-
   //**********************************Ne pas Coder*********************************//
 
   @Override
