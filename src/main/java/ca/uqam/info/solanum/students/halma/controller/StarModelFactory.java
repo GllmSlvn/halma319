@@ -10,7 +10,6 @@ import ca.uqam.info.solanum.students.halma.model.ModelImpl;
  * This class is responsible for handling invalid input values.
  */
 public class StarModelFactory implements ModelFactory {
-
   /**
    * Default constructor.
    */
