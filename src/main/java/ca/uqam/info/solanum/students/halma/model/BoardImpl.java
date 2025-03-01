@@ -2,6 +2,7 @@ package ca.uqam.info.solanum.students.halma.model;
 
 import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
+import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -131,7 +132,7 @@ public class BoardImpl implements Board {
 
   @Override
   public Set<Field> getAllHomeFields() {
-    return homeFields;
+    return Collections.unmodifiableSet(homeFields);
   }
 
   @Override
@@ -144,6 +145,9 @@ public class BoardImpl implements Board {
   @Override
   public Set<Field> getNeighbours(Field field) {
     Set<Field> neighbours = new HashSet<>();
+    if (!allFields.contains(field)) {
+      throw new FieldException("Origin Field is not valid");
+    }
     for (Field f : allFields) {
       if (f.x() >= field.x() - 1 && f.x() <= field.x() + 1
           && f.y() >= field.y() - 2 && f.y() <= field.y() + 2
@@ -156,9 +160,19 @@ public class BoardImpl implements Board {
 
   @Override
   public Field getExtendedNeighbour(Field field, Field field1) {
-    int x = 2 * field1.x() - field.x();
-    int y = 2 * field1.y() - field.y();
-    Field extendedNeighbour = new Field(x, y);
-    return allFields.contains(extendedNeighbour) ? extendedNeighbour : null;
+    Field extendedNeighbour = null;
+    Set<Field> neighbours = getNeighbours(field);
+    if (!neighbours.contains(field1)) {
+      throw new FieldException("Neighbour " + field1 + " is not a neighbours");
+    } else {
+      int x = 2 * field1.x() - field.x();
+      int y = 2 * field1.y() - field.y();
+      extendedNeighbour = new Field(x, y);
+      if (!allFields.contains(extendedNeighbour)) {
+        extendedNeighbour = null;
+      }
+    }
+    //return allFields.contains(extendedNeighbour) ? extendedNeighbour : null;
+    return extendedNeighbour;
   }
 }
