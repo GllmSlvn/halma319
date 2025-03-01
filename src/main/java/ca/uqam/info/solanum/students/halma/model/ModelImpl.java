@@ -85,13 +85,32 @@ public class ModelImpl implements Model, ModelReadOnly {
     return true;
   }
 
-  //****************************TP2 ***************************//
   @Override
   public void occupyField(int i, Field field) throws FieldException {
+    if (i < 0 || i >= numPlayers) {
+      throw new FieldException("Invalid player index");
+    }
+    if (!board.getAllFields().contains(field)) {
+      throw new FieldException("Invalid field");
+    }
+    if (!isClear(field)) {
+      throw new FieldException("Field is already occupied");
+    }
+    playerFields.get(i).add(field);
   }
 
   @Override
   public void clearField(Field field) throws FieldException {
+    boolean fieldCleared = false;
+    for (List<Field> playerField : playerFields) {
+      if (playerField.remove(field)) {
+        fieldCleared = true;
+        break;
+      }
+    }
+    if (!fieldCleared) {
+      throw new FieldException("Field is not currently occupied");
+    }
   }
 
   @Override
