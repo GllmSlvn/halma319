@@ -139,15 +139,26 @@ public class BoardImpl implements Board {
     // Goals are located on the opposite side of the starting point.
     return getHomeFieldsForPlayer((player + numPlayers / 2) % numPlayers);
   }
-  //**********************************Ne pas Coder*********************************//
+  //********************************** TP2 *********************************//
 
   @Override
   public Set<Field> getNeighbours(Field field) {
-    return Set.of();
+    Set<Field> neighbours = new HashSet<>();
+    for (Field f : allFields) {
+      if (f.x() >= field.x() - 1 && f.x() <= field.x() + 1
+          && f.y() >= field.y() - 2 && f.y() <= field.y() + 2
+          && !f.equals(field)) {
+        neighbours.add(f);
+      }
+    }
+    return neighbours;
   }
 
   @Override
   public Field getExtendedNeighbour(Field field, Field field1) {
-    return null;
+    int x = 2 * field1.x() - field.x();
+    int y = 2 * field1.y() - field.y();
+    Field extendedNeighbour = new Field(x, y);
+    return allFields.contains(extendedNeighbour) ? extendedNeighbour : null;
   }
 }
