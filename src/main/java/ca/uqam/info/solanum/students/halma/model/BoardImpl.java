@@ -163,7 +163,7 @@ public class BoardImpl implements Board {
     Field extendedNeighbour = null;
     Set<Field> neighbours = getNeighbours(field);
     if (!neighbours.contains(field1)) {
-      throw new FieldException("Neighbour " + field1 + " is not a neighbours");
+      throw new FieldException("Neighbour " + field1 + " is not a neighbour");
     } else {
       int x = 2 * field1.x() - field.x();
       int y = 2 * field1.y() - field.y();
@@ -172,7 +172,6 @@ public class BoardImpl implements Board {
         extendedNeighbour = null;
       }
     }
-    //return allFields.contains(extendedNeighbour) ? extendedNeighbour : null;
     return extendedNeighbour;
   }
 }

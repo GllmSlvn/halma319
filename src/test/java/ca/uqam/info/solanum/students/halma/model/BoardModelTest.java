@@ -1,6 +1,5 @@
 package ca.uqam.info.solanum.students.halma.model;
 
-import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
@@ -10,7 +9,7 @@ import java.util.Set;
 import org.junit.Assert;
 import org.junit.Test;
 
-public class Tp2ModelTest {
+public class BoardModelTest {
 
   public Model getModel(int baseSize) {
     return new StarModelFactory().createModel(baseSize, new String[] {"Max", "Maram", "Roman"});
