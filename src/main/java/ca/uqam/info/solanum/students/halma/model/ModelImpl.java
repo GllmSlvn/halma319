@@ -85,7 +85,7 @@ public class ModelImpl implements Model, ModelReadOnly {
     return true;
   }
 
-  //****************************Methods_Extension_Model A Ne pa coder ***************************//
+  //****************************TP2 ***************************//
   @Override
   public void occupyField(int i, Field field) throws FieldException {
   }
