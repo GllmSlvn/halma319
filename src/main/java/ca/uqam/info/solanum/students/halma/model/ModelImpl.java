@@ -127,7 +127,12 @@ public class ModelImpl implements Model, ModelReadOnly {
       return false;
     }
     ModelImpl model = (ModelImpl) obj;
-    return baseSize == model.baseSize && Arrays.equals(playersName, model.playersName);
+    return baseSize == model.baseSize
+        && numPlayers == model.numPlayers
+        && currentPlayer == model.currentPlayer
+        && Arrays.equals(playersName, model.playersName)
+        && Objects.equals(board, model.board)
+        && Objects.equals(playerFields, model.playerFields);
   }
 
   @Override
