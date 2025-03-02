@@ -4,6 +4,7 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
+import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyException;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -100,7 +101,7 @@ public class ModelImpl implements Model, ModelReadOnly {
   }
 
   @Override
-  public void clearField(Field field) throws FieldException {
+  public void clearField(Field field) throws ModelAccessConsistencyException {
     boolean fieldCleared = false;
     for (List<Field> playerField : playerFields) {
       if (playerField.remove(field)) {
@@ -109,25 +110,31 @@ public class ModelImpl implements Model, ModelReadOnly {
       }
     }
     if (!fieldCleared) {
-      throw new FieldException("Field is not currently occupied");
+      throw new ModelAccessConsistencyException("Field is not currently occupied");
     }
   }
 
   @Override
-  public void setCurrentPlayer(int currentPlayer) {
-    this.currentPlayer = currentPlayer;
+  public void setCurrentPlayer(int playerIndex) {
+    if (playerIndex < 0 || playerIndex >= numPlayers) {
+      throw new ModelAccessConsistencyException("Invalid player index");
+    }
+    this.currentPlayer = playerIndex;
   }
 
   @Override
   public boolean equals(Object obj) {
-    if (this == obj) {
-      return true;
-    }
-    if (obj == null || getClass() != obj.getClass()) {
+    if (obj == null) {
       return false;
     }
+    if (this == obj || getClass() != obj.getClass()) {
+      return true;
+    }
     ModelImpl model = (ModelImpl) obj;
-    return baseSize == model.baseSize && Arrays.equals(playersName, model.playersName);
+    return baseSize == model.baseSize && Arrays.equals(playersName, model.playersName)
+        && getCurrentPlayer() == model.getCurrentPlayer()
+        && Objects.equals(playerFields, model.playerFields);
+
   }
 
   @Override
