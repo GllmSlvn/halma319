@@ -16,9 +16,9 @@ public class ModelImplTest {
   @Before
   public void setUp() {
     String[] players = {"Player1", "Player2"};
-    model = new ModelImpl(4, players); // Assuming baseSize of 4
-    validField= model.getBoard().getAllFields().iterator().next(); // Get a valid field from the board
-    invalidField= new Field(100, 100); // Assuming this is outside the board
+    model = new ModelImpl(4, players);
+    validField= model.getBoard().getAllFields().iterator().next();
+    invalidField= new Field(100, 100);
 
   }
 
@@ -45,14 +45,14 @@ public class ModelImplTest {
   }
 
   @Test
-  public void testClearFieldValidCase() throws ModelAccessConsistencyException {
+  public void testClearFieldValidCase() throws FieldException {
     model.occupyField(0, validField);
     model.clearField(validField);
     assertFalse(model.getPlayerFields(0).contains(validField));
   }
 
   @Test(expected = ModelAccessConsistencyException.class)
-  public void testClearFieldNotOccupied() throws ModelAccessConsistencyException {
+  public void testClearFieldNotOccupied() throws FieldException {
     model.clearField(validField);
   }
 

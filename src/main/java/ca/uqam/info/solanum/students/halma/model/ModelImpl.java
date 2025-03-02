@@ -101,7 +101,7 @@ public class ModelImpl implements Model, ModelReadOnly {
   }
 
   @Override
-  public void clearField(Field field) throws ModelAccessConsistencyException {
+  public void clearField(Field field) throws FieldException {
     boolean fieldCleared = false;
     for (List<Field> playerField : playerFields) {
       if (playerField.remove(field)) {
