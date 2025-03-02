@@ -135,7 +135,6 @@ public class ModelImpl implements Model, ModelReadOnly {
         && numPlayers == model.numPlayers
         && currentPlayer == model.currentPlayer
         && Arrays.equals(playersName, model.playersName)
-        && Objects.equals(board, model.board)
         && Objects.equals(playerFields, model.playerFields);
   }
 
