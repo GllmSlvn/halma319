@@ -137,8 +137,8 @@ public class BoardImpl implements Board {
 
   @Override
   public Set<Field> getTargetFieldsForPlayer(int player) {
-    // Goals are located on the opposite side of the starting point.
-    return getHomeFieldsForPlayer((player + numPlayers / 2) % numPlayers);
+    int[] goalMapping = {4, 5, 3, 2, 0, 1};
+    return getHomeFieldsForPlayer(goalMapping[player]);
   }
   //********************************** TP2 *********************************//
 

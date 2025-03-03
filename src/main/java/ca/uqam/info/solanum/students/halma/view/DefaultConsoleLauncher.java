@@ -31,7 +31,7 @@ public class DefaultConsoleLauncher {
   private static void runTp01() {
     // Set default parameters
     int baseSize = 3;
-    String[] playerNames = new String[] {"Max", "Maram", "Roman"};
+    String[] playerNames = new String[] {"Max", "Maram", "Roman", "Max2", "Maram2", "Roman2"};
     // Create a model (read only access) for the provided game parameters
     ModelFactory modelFactory = new StarModelFactory();
     // TODO: Create this class in YOUR package and import/use it here.
