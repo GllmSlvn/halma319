@@ -1,6 +1,5 @@
 package ca.uqam.info.solanum.students.halma.model;
 
-
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyException;
@@ -17,9 +16,8 @@ public class ModelImplTest {
   public void setUp() {
     String[] players = {"Player1", "Player2"};
     model = new ModelImpl(4, players);
-    validField= model.getBoard().getAllFields().iterator().next();
-    invalidField= new Field(100, 100);
-
+    validField = model.getBoard().getAllFields().iterator().next();
+    invalidField = new Field(100, 100);
   }
 
   @Test
@@ -71,58 +69,57 @@ public class ModelImplTest {
 
   @Test
   public void testEqualsWithNull() {
-    ModelImpl model = new ModelImpl(4, new String[]{"Player1", "Player2"});
+    ModelImpl model = new ModelImpl(4, new String[] {"Player1", "Player2"});
     assertFalse(model.equals(null));
   }
 
   @Test
   public void testEqualsWithSameObject() {
-    ModelImpl model = new ModelImpl(4, new String[]{"Player1", "Player2"});
+    ModelImpl model = new ModelImpl(4, new String[] {"Player1", "Player2"});
     assertTrue(model.equals(model));
   }
 
   @Test
   public void testEqualsWithDifferentClass() {
-    ModelImpl model = new ModelImpl(4, new String[]{"Player1", "Player2"});
+    ModelImpl model = new ModelImpl(4, new String[] {"Player1", "Player2"});
     Object differentObject = new Object();
     assertTrue(model.equals(differentObject));
   }
 
   @Test
   public void testHashCodeConsistency() {
-    ModelImpl model = new ModelImpl(4, new String[]{"Player1", "Player2"});
+    ModelImpl model = new ModelImpl(4, new String[] {"Player1", "Player2"});
     int initialHashCode = model.hashCode();
     assertEquals(initialHashCode, model.hashCode());
   }
 
   @Test
   public void testHashCodeEqualObjects() {
-    ModelImpl model1 = new ModelImpl(4, new String[]{"Player1", "Player2"});
-    ModelImpl model2 = new ModelImpl(4, new String[]{"Player1", "Player2"});
+    ModelImpl model1 = new ModelImpl(4, new String[] {"Player1", "Player2"});
+    ModelImpl model2 = new ModelImpl(4, new String[] {"Player1", "Player2"});
     assertEquals(model1.hashCode(), model2.hashCode());
   }
 
   @Test
   public void testHashCodeDifferentBaseSize() {
-    ModelImpl model1 = new ModelImpl(4, new String[]{"Player1", "Player2"});
-    ModelImpl model2 = new ModelImpl(5, new String[]{"Player1", "Player2"});
+    ModelImpl model1 = new ModelImpl(4, new String[] {"Player1", "Player2"});
+    ModelImpl model2 = new ModelImpl(5, new String[] {"Player1", "Player2"});
     assertNotEquals(model1.hashCode(), model2.hashCode());
   }
 
   @Test
   public void testHashCodeDifferentPlayers() {
-    ModelImpl model1 = new ModelImpl(4, new String[]{"Player1", "Player2"});
-    ModelImpl model2 = new ModelImpl(4, new String[]{"Player3", "Player4"});
+    ModelImpl model1 = new ModelImpl(4, new String[] {"Player1", "Player2"});
+    ModelImpl model2 = new ModelImpl(4, new String[] {"Player3", "Player4"});
     assertNotEquals(model1.hashCode(), model2.hashCode());
   }
 
   @Test
   public void testHashCodeDifferentNumberOfPlayers() {
-    ModelImpl model1 = new ModelImpl(4, new String[]{"Player1", "Player2"});
-    ModelImpl model2 = new ModelImpl(4, new String[]{"Player1", "Player2", "Player3"});
+    ModelImpl model1 = new ModelImpl(4, new String[] {"Player1", "Player2"});
+    ModelImpl model2 = new ModelImpl(4, new String[] {"Player1", "Player2", "Player3"});
     assertNotEquals(model1.hashCode(), model2.hashCode());
   }
-
 
   @Test(
       expected = ModelAccessConsistencyException.class
@@ -130,7 +127,4 @@ public class ModelImplTest {
   public void testImpossibleNegativeCurrentPlayer() {
     model.setCurrentPlayer(-1);
   }
-
-
-
 }
