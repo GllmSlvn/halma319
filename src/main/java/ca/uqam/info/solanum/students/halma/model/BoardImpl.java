@@ -140,7 +140,6 @@ public class BoardImpl implements Board {
     int[] goalMapping = {4, 5, 3, 2, 0, 1};
     return getHomeFieldsForPlayer(goalMapping[player]);
   }
-  //********************************** TP2 *********************************//
 
   @Override
   public Set<Field> getNeighbours(Field field) {
