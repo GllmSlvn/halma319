@@ -36,7 +36,7 @@ public class ModelImplTest {
     model.occupyField(0, invalidField);
   }
 
-  @Test(expected = FieldException.class)
+  @Test(expected = ModelAccessConsistencyException.class)
   public void testOccupyFieldAlreadyOccupied() throws FieldException {
     model.occupyField(0, validField);
     model.occupyField(1, validField);
@@ -83,7 +83,7 @@ public class ModelImplTest {
   public void testEqualsWithDifferentClass() {
     ModelImpl model = new ModelImpl(4, new String[] {"Player1", "Player2"});
     Object differentObject = new Object();
-    assertTrue(model.equals(differentObject));
+    assertFalse(model.equals(differentObject));
   }
 
   @Test
