@@ -20,6 +20,10 @@ public class BoardImpl implements Board {
   private final Set<Field> allFields;
   private final int numPlayers;
   private final Set<Field> homeFields;
+  private boolean isValidA;
+  private boolean isValidB;
+  private boolean isPlayableA;
+  private boolean isPlayableB;
 
   /**
    * Initialize the parameter's use in the class.
@@ -35,7 +39,7 @@ public class BoardImpl implements Board {
   }
 
   /**
-   * Creates all the necessary fields to form the star-shaped board.
+   * Creates all the necessary fields to form the star-shaped board
    * and determines whether each field is a home or a playable field.
    *
    * @return A list of all field positions.
@@ -46,55 +50,76 @@ public class BoardImpl implements Board {
     int width = 4 * baseSize + 1;
     int height = 6 * baseSize + 1;
     int center = height / 2;
-    boolean isValidA;
-    boolean isValidB;
-    boolean isPlayableA;
-    boolean isPlayableB;
     for (int y = 0; y <= center; y++) {
-      int indexUp = center - y;
-      int indexDown = center + y;
-      int offset = (y % 2 != 0) ? 1 : 0;
-      isValidA = true;
-      isValidB = (y % 2 == parity);
-      for (int x = offset; x < width; x++) {
-        isPlayableA = false;
-        isPlayableB = false;
-        Field fieldUp = new Field(x, indexUp);
-        Field fieldDown = new Field(x, indexDown);
-        if (x >= y && x < baseSize * 3 + 1) {
-          if (isValidA) {
-            if (!fields.contains(fieldUp)) {
-              fields.add(fieldUp);
-            }
-            if (!fields.contains(fieldDown)) {
-              fields.add(fieldDown);
-            }
-            isPlayableA = true;
-          }
-          isValidA = !isValidA;
-        }
-        if (x >= baseSize && x < width - y) {
-          if (isValidB) {
-            if (!fields.contains(fieldUp)) {
-              fields.add(fieldUp);
-            }
-            if (!fields.contains(fieldDown)) {
-              fields.add(fieldDown);
-            }
-            isPlayableB = true;
-          }
-          isValidB = !isValidB;
-        }
-        if (!(isPlayableA && isPlayableB)) {
-          if (fields.contains(fieldUp)) {
-            homeFields.add(fieldUp);
-          }
-          if (fields.contains(fieldDown)) {
-            homeFields.add(fieldDown);
-          }
-        }
-      }
+      processRow(fields, y, center, width, parity);
     }
+    return sortFields(fields);
+  }
+
+  private void processRow(Set<Field> fields, int y, int center, int width, int parity) {
+    isValidA = true;
+    isValidB = (y % 2 == parity);
+    int indexUp = center - y;
+    int indexDown = center + y;
+    int offset = (y % 2 != 0) ? 1 : 0;
+    for (int x = offset; x < width; x++) {
+      isPlayableA = false;
+      isPlayableB = false;
+      isValidA = processFieldA(fields, x, y, indexUp, indexDown, isValidA);
+      isValidB = processFieldB(fields, x, y, indexUp, indexDown, isValidB);
+      markHomeFields(fields, x, y, indexUp, indexDown);
+    }
+
+  }
+
+  private boolean processFieldA(Set<Field> fields, int x, int y, int indexUp,
+                                int indexDown, boolean isValidA) {
+    if (x >= y && x < baseSize * 3 + 1) {
+      if (isValidA) {
+        addFieldIfNotPresent(fields, new Field(x, indexUp));
+        addFieldIfNotPresent(fields, new Field(x, indexDown));
+        isPlayableA = true;
+      }
+      return !isValidA;
+    }
+    return isValidA;
+  }
+
+  private boolean processFieldB(Set<Field> fields, int x, int y, int indexUp,
+                                int indexDown, boolean isValidB) {
+    if (x >= baseSize && x < (4 * baseSize + 1) - y) {
+      if (isValidB) {
+        addFieldIfNotPresent(fields, new Field(x, indexUp));
+        addFieldIfNotPresent(fields, new Field(x, indexDown));
+        isPlayableB = true;
+      }
+      return !isValidB;
+    }
+    return isValidB;
+  }
+
+  private void markHomeFields(Set<Field> fields, int x, int y, int indexUp, int indexDown) {
+    Field fieldUp = new Field(x, indexUp);
+    Field fieldDown = new Field(x, indexDown);
+    if (fields.contains(fieldUp) && fields.contains(fieldDown)) {
+      isValidHomeField(fieldUp, fieldDown);
+    }
+  }
+
+  private void isValidHomeField(Field fieldUp, Field fieldDown) {
+    if (isPlayableA  != isPlayableB) {
+      homeFields.add(fieldUp);
+      homeFields.add(fieldDown);
+    }
+  }
+
+  private void addFieldIfNotPresent(Set<Field> fields, Field field) {
+    if (!fields.contains(field)) {
+      fields.add(field);
+    }
+  }
+
+  private Set<Field> sortFields(Set<Field> fields) {
     List<Field> sortedFields = new ArrayList<>(fields);
     sortedFields.sort((f1, f2) -> {
       if (f1.y() != f2.y()) {
@@ -113,21 +138,62 @@ public class BoardImpl implements Board {
   @Override
   public Set<Field> getHomeFieldsForPlayer(int player) {
     Set<Field> playerHomeFields = new HashSet<>();
-    int width = 4 * baseSize + 1;
-    int height = 6 * baseSize + 1;
-    int centerX = (width - 1) / 2;
-    int centerY = (height - 1) / 2;
-    for (Field f : homeFields) {
-      if ((player == 3 && f.y() < centerY - baseSize && f.x() < centerX) // Top Left
-          || (player == 1 && f.y() < centerY - baseSize && f.x() > centerX)  // Top right
-          || (player == 5 && f.y() > centerY + baseSize && f.x() < centerX)  // Bottom left
-          || (player == 2 && f.y() > centerY + baseSize && f.x() > centerX)  // Bottom right
-          || (player == 0 && f.x() < centerX - baseSize)                     // left
-          || (player == 4 && f.x() > centerX + baseSize)) {                     // right
-        playerHomeFields.add(f);
+    int centerX = calculateCenterX();
+    int centerY = calculateCenterY();
+    for (Field field : homeFields) {
+      if (isPlayerHome(field, player, centerX, centerY)) {
+        playerHomeFields.add(field);
       }
     }
     return playerHomeFields;
+  }
+
+  private int calculateCenterX() {
+    return (4 * baseSize) / 2;
+  }
+
+  private int calculateCenterY() {
+    return (6 * baseSize) / 2;
+  }
+
+  private boolean isPlayerHome(Field field, int player, int centerX, int centerY) {
+    return switch (player) {
+      case 0 -> isLeftZone(field, centerX);
+      case 1 -> isTopRightZone(field, centerX, centerY);
+      case 2 -> isBottomRightZone(field, centerX, centerY);
+      case 3 -> isTopLeftZone(field, centerX, centerY);
+      case 4 -> isRightZone(field, centerX);
+      case 5 -> isBottomLeftZone(field, centerX, centerY);
+      default -> false;
+    };
+  }
+
+  private boolean isTopLeftZone(Field field, int centerX, int centerY) {
+    return field.y() < centerY - baseSize
+        && field.x() < centerX;
+  }
+
+  private boolean isTopRightZone(Field field, int centerX, int centerY) {
+    return field.y() < centerY - baseSize
+        && field.x() > centerX;
+  }
+
+  private boolean isBottomLeftZone(Field field, int centerX, int centerY) {
+    return field.y() > centerY + baseSize
+        && field.x() < centerX;
+  }
+
+  private boolean isBottomRightZone(Field field, int centerX, int centerY) {
+    return field.y() > centerY + baseSize
+        && field.x() > centerX;
+  }
+
+  private boolean isLeftZone(Field field, int centerX) {
+    return field.x() < centerX - baseSize;
+  }
+
+  private boolean isRightZone(Field field, int centerX) {
+    return field.x() > centerX + baseSize;
   }
 
   @Override
@@ -143,18 +209,34 @@ public class BoardImpl implements Board {
 
   @Override
   public Set<Field> getNeighbours(Field field) {
+    validateField(field);
     Set<Field> neighbours = new HashSet<>();
-    if (!allFields.contains(field)) {
-      throw new FieldException("Origin Field is not valid");
-    }
     for (Field f : allFields) {
-      if (f.x() >= field.x() - 1 && f.x() <= field.x() + 1
-          && f.y() >= field.y() - 2 && f.y() <= field.y() + 2
-          && !f.equals(field)) {
+      if (isNeighbour(field, f)) {
         neighbours.add(f);
       }
     }
     return neighbours;
+  }
+
+  private void validateField(Field field) {
+    if (!allFields.contains(field)) {
+      throw new FieldException("Origin Field is not valid");
+    }
+  }
+
+  private boolean isNeighbour(Field origin, Field f) {
+    return isWithinxRange(origin, f)
+        && isWithinyRange(origin, f)
+        && !origin.equals(f);
+  }
+
+  private boolean isWithinxRange(Field origin, Field f) {
+    return f.x() >= origin.x() - 1 && f.x() <= origin.x() + 1;
+  }
+
+  private boolean isWithinyRange(Field origin, Field f) {
+    return f.y() >= origin.y() - 2 && f.y() <= origin.y() + 2;
   }
 
   @Override

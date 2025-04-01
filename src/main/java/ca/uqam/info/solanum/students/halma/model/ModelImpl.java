@@ -8,30 +8,32 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyExcepti
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
 /**
- * This class manage the game state, including player information, the game board and player field.
+ * This class manages the game state, including player information,
+ * the game board, and player fields.
  */
 public class ModelImpl implements Model, ModelReadOnly {
   private final String[] playersName;
   private int currentPlayer;
   private final Board board;
-  private final List<List<Field>> playerFields;
+  private final List<Set<Field>> playerFields;
   private final int numPlayers;
   private final int baseSize;
 
   /**
-   * Initialize the parameters to construct a new game model including the board, the player fields
-   * and sets the starting player.
+   * Initializes the game model including the board,
+   * the player fields, and sets the starting player.
    *
-   * @param baseSize this integer represent the size of a side of the hexagon inside the star.
-   * @param players  Is a list of all the name of the players.
+   * @param baseSize La taille de la base du plateau.
+   * @param players  Les noms des joueurs.
    */
   public ModelImpl(int baseSize, String[] players) {
-    this.playersName = players;
+    this.playersName = players.clone();
     this.numPlayers = players.length;
     this.baseSize = baseSize;
     this.currentPlayer = 0;
@@ -40,17 +42,14 @@ public class ModelImpl implements Model, ModelReadOnly {
   }
 
   /**
-   * Create a list of starting field per player.
-   *
-   * @return field A list (of list) of all homeField per player.
+   * Creates a list of starting fields per player.
    */
-  private List<List<Field>> initializePlayersField() {
-    List<List<Field>> field = new ArrayList<>();
-    for (int i = 0; i < playersName.length; i++) {
-      field.add(new ArrayList<>(board.getHomeFieldsForPlayer(i)) {
-      });
+  private List<Set<Field>> initializePlayersField() {
+    List<Set<Field>> fields = new ArrayList<>();
+    for (int i = 0; i < numPlayers; i++) {
+      fields.add(new HashSet<>(board.getHomeFieldsForPlayer(i)));
     }
-    return field;
+    return fields;
   }
 
   @Override
@@ -75,11 +74,9 @@ public class ModelImpl implements Model, ModelReadOnly {
 
   @Override
   public boolean isClear(Field field) throws FieldException {
-    if (!board.getAllFields().contains(field)) {
-      throw new FieldException("Case invalid");
-    }
-    for (List<Field> champs : playerFields) {
-      if (champs.contains(field)) {
+    validateField(field);
+    for (Set<Field> fields : playerFields) {
+      if (fields.contains(field)) {
         return false;
       }
     }
@@ -87,29 +84,16 @@ public class ModelImpl implements Model, ModelReadOnly {
   }
 
   @Override
-  public void occupyField(int i, Field field) throws FieldException {
-    if (i < 0 || i >= numPlayers) {
-      throw new FieldException("Invalid player index");
-    }
-    if (!board.getAllFields().contains(field)) {
-      throw new FieldException("Invalid field");
-    }
-    if (!isClear(field)) {
-      throw new FieldException("Field is already occupied");
-    }
-    playerFields.get(i).add(field);
+  public void occupyField(int playerIndex, Field field) throws FieldException {
+    validatePlayerIndex(playerIndex);
+    validateField(field);
+    checkFieldAvailability(field);
+    playerFields.get(playerIndex).add(field);
   }
 
   @Override
   public void clearField(Field field) throws FieldException {
-    boolean fieldCleared = false;
-    for (List<Field> playerField : playerFields) {
-      if (playerField.remove(field)) {
-        fieldCleared = true;
-        break;
-      }
-    }
-    if (!fieldCleared) {
+    if (!removeFieldFromPlayerFields(field)) {
       throw new ModelAccessConsistencyException("Field is not currently occupied");
     }
   }
@@ -122,15 +106,45 @@ public class ModelImpl implements Model, ModelReadOnly {
     this.currentPlayer = playerIndex;
   }
 
+  private void validateField(Field field) throws FieldException {
+    if (!board.getAllFields().contains(field)) {
+      throw new FieldException("Invalid field");
+    }
+  }
+
+  private void validatePlayerIndex(int i) throws FieldException {
+    if (i < 0 || i >= numPlayers) {
+      throw new FieldException("Invalid player index");
+    }
+  }
+
+  private void checkFieldAvailability(Field field) throws FieldException {
+    if (!isClear(field)) {
+      throw new ModelAccessConsistencyException("Field is already occupied");
+    }
+  }
+
+  private boolean removeFieldFromPlayerFields(Field field) {
+    for (Set<Field> playerField : playerFields) {
+      if (playerField.remove(field)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   @Override
   public boolean equals(Object obj) {
-    if (obj == null) {
-      return false;
-    }
-    if (this == obj || getClass() != obj.getClass()) {
+    if (this == obj) {
       return true;
     }
-    ModelImpl model = (ModelImpl) obj;
+    if (obj == null || getClass() != obj.getClass()) {
+      return false;
+    }
+    return equalsModel((ModelImpl) obj);
+  }
+
+  private boolean equalsModel(ModelImpl model) {
     return baseSize == model.baseSize
         && numPlayers == model.numPlayers
         && currentPlayer == model.currentPlayer
@@ -140,8 +154,12 @@ public class ModelImpl implements Model, ModelReadOnly {
 
   @Override
   public int hashCode() {
-    int result = Objects.hash(baseSize);
-    result = 31 * result + Arrays.hashCode(playersName);
-    return result;
+    return Objects.hash(
+        baseSize,
+        numPlayers,
+        currentPlayer,
+        Arrays.hashCode(playersName),
+        playerFields
+    );
   }
 }
