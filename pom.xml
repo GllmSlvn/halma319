@@ -54,7 +54,7 @@
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmatests</artifactId>
-            <version>f25-1.5-tp3-regressed</version>
+            <version>f25-1.6-tp3-regressed</version>
             <scope>test</scope>
         </dependency>
 
@@ -184,12 +184,9 @@
             </plugin>
 	    <!-- MAVEN ASSEMBLY PLUGIN ICI -->
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
-                <version>3.7.1</version>
                 <executions>
                     <execution>
-                        <id>make-assembly</id>
                         <phase>package</phase>
                         <goals>
                             <goal>single</goal>
@@ -199,14 +196,15 @@
                 <configuration>
                     <archive>
                         <manifest>
+                            <addClasspath>true</addClasspath>
                             <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
                         <descriptorRef>jar-with-dependencies</descriptorRef>
                     </descriptorRefs>
-                    <appendAssemblyId>false</appendAssemblyId>
-                    <finalName>halma</finalName>
+                    <finalName>Halma</finalName>
+                    <appendAssemblyId>true</appendAssemblyId>
                 </configuration>
             </plugin>
 
@@ -214,17 +212,17 @@
             <plugin>
                 <groupId>com.coderplus.maven.plugins</groupId>
                 <artifactId>copy-rename-maven-plugin</artifactId>
-                <version>1.0</version>
+                <version>1.0.1</version>
                 <executions>
                     <execution>
-                        <id>copy-file</id>
-                        <phase>generate-sources</phase>
+                        <id>rename-file</id>
+                        <phase>package</phase>
                         <goals>
-                            <goal>copy</goal>
+                            <goal>rename</goal>
                         </goals>
                         <configuration>
-                            <!-- <sourceFile>src/someDirectory/test.environment.properties</sourceFile> -->
-                            <!-- <destinationFile>target/someDir/environment.properties</destinationFile> -->
+                            <sourceFile>${project.build.directory}/Halma-jar-with-dependencies.jar</sourceFile>
+                            <destinationFile>${project.build.directory}/halma.jar</destinationFile>
                         </configuration>
                     </execution>
                 </executions>

@@ -29,8 +29,8 @@ public class ModelImpl implements Model, ModelReadOnly {
    * Initializes the game model including the board,
    * the player fields, and sets the starting player.
    *
-   * @param baseSize La taille de la base du plateau.
-   * @param players  Les noms des joueurs.
+   * @param baseSize size of the Board
+   * @param players  Players name.
    */
   public ModelImpl(int baseSize, String[] players) {
     this.playersName = players.clone();
