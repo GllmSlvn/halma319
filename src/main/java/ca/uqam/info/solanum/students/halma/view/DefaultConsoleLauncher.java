@@ -3,12 +3,14 @@ package ca.uqam.info.solanum.students.halma.view;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
+import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.inf2050.f24halma.view.InteractiveMoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.TextualVisualizer;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
+import ca.uqam.info.solanum.students.halma.model.ModelImpl;
 import java.util.Arrays;
 import java.util.List;
 // TODO: create something implementing ModelFactory in controller package, and import it here
@@ -109,6 +111,11 @@ public class DefaultConsoleLauncher {
     // Request action and visualize choice (for current player)
     int currentPlayer = controller.getModel().getCurrentPlayer();
     List<Move> availableMoves = controller.getPlayerMoves();
+    if (availableMoves.isEmpty()) {
+      ((ModelImpl) controller.getModel()).setCurrentPlayer((currentPlayer + 1)
+          % controller.getModel().getPlayerNames().length);
+      return;
+    }
     // if more than one move, ask selector
     Move selectedMove = null;
     if (availableMoves.size() > 1) {
