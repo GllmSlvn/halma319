@@ -3,11 +3,12 @@ package ca.uqam.info.solanum.students.halma.view;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
-import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.inf2050.f24halma.view.InteractiveMoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.TextualVisualizer;
+import ca.uqam.info.solanum.students.halma.ai.KeksliMoveSelector;
+import ca.uqam.info.solanum.students.halma.ai.MadMaxMoveSelector;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
@@ -32,7 +33,8 @@ public class DefaultConsoleLauncher {
    */
   public static void main(String[] args) {
     // runTp01();
-    runTp03(args);
+    // runTp03(args);
+    runTp04(args);
   }
 
   private static void runTp01() {
@@ -69,7 +71,7 @@ public class DefaultConsoleLauncher {
     // Appellez votre implementation "StarModelFactory" ici.
     ModelFactory modelFactory = new StarModelFactory();
 
-    // Set move selectors // ... plus tard on va utiliser des IA pour choisier des actions.
+    // Set move selectors // ... plus tard, on va utiliser des IA pour choisir des actions.
     // Pour l'instant le choix des options est interactif (et l'implémentation est fournie)
     MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
     // Initialize controller
@@ -86,14 +88,54 @@ public class DefaultConsoleLauncher {
   }
 
   // Plus tard (TP4), quand on utilise des IAs, il y aura des autres
-  // "MoveSelectors" qui ne sont pas interactifs mais font leur propre choix.
+  private static void runTp04(String[] args) {
+    // Parse runtime parameters
+    int baseSize = Integer.parseInt(args[0]);
+    String[] playerNames = Arrays.copyOfRange(args, 1, args.length);
+    ModelFactory modelFactory = playerNamesToModelFactory(playerNames);
+
+    // Set move selectors (InteractiveMoveSelector for human players, AI implementing MoveSelector
+    // depending on current build profile)
+    MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
+
+    // Initialize controller
+    Controller controller = new ControllerImpl(modelFactory, baseSize, playerNames);
+
+    // Initialize visualizer
+    boolean useColours = true;
+    TextualVisualizer visualizer = new TextualVisualizer(useColours);
+
+    // Proceed until game end
+    while (!controller.isGameOver()) {
+      printAndRequestAndPerformAction(controller, visualizer, moveSelectors);
+    }
+
+    System.out.println(visualizer.stringifyModel(controller.getModel()));
+    System.out.println("GAME OVER!");
+  }
+
+  private static ModelFactory playerNamesToModelFactory(String[] playerNames) {
+    return new StarModelFactory();
+  }
+
+  // "MoveSelectors" qui ne sont pas interactifs, mais font leur propre choix.
   private static MoveSelector[] playerNamesToMoveSelectors(String[] playerNames) {
     MoveSelector[] moveSelectors = new MoveSelector[playerNames.length];
-    for (int i = 0; i < moveSelectors.length; i++) {
-      moveSelectors[i] = new InteractiveMoveSelector();
+    for (int i = 0; i < playerNames.length; i++) {
+      if (playerNames[i].equals("AI")) {
+        String aiProfile = System.getProperty("ai.profile", "madmax"); //par defaut
+        if (aiProfile.equals("keksli")) {
+          moveSelectors[i] = new KeksliMoveSelector();
+        } else {
+          moveSelectors[i] = new MadMaxMoveSelector();
+        }
+      } else {
+        moveSelectors[i] = new InteractiveMoveSelector();
+      }
     }
     return moveSelectors;
   }
+
 
   /**
    * Prints mode, possible moves and requests player interaction.
@@ -105,7 +147,7 @@ public class DefaultConsoleLauncher {
     visualizer.clearScreen(); // Comment out this line if you're on windows.
     // Retrieve and visualize model
     System.out.println(visualizer.stringifyModel(controller.getModel()));
-    // Print all possible actions:
+    // Print all possibles action:
     System.out.println(visualizer.getCurrentPlayerAnnouncement(controller.getModel()));
     System.out.println(visualizer.announcePossibleMoves(controller.getPlayerMoves()));
     // Request action and visualize choice (for current player)

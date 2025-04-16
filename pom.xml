@@ -47,14 +47,14 @@
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmainterfaces</artifactId>
-            <version>f25-1.5</version>
+            <version>f25-1.6</version>
         </dependency>
 
         <!-- Provided abstract tests, as TEST scoped dependency -->
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmatests</artifactId>
-            <version>f25-1.6-tp3-regressed</version>
+            <version>f25-1.6-tp4-regressed</version>
             <scope>test</scope>
         </dependency>
 
@@ -228,6 +228,52 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+                <!-- exclude all files ending on *IT from the standard unit test phase -->
+                <configuration>
+                    <excludes>
+                        <exclude>**/*IT.java</exclude>
+                    </excludes>
+                </configuration>
+                <!-- define an extra test run, containing exactly the files we previously excluded -->
+                <executions>
+                    <execution>
+                        <id>integration-test</id>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <!-- associate with the maven verify phase -->
+                        <phase>integration-test</phase>
+                        <configuration>
+                            <excludes>
+                                <exclude>none</exclude>
+                            </excludes>
+                            <includes>
+                                <include>**/*IT.java</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
+
+
+    <profiles>
+        <profile>
+            <id>keksli</id>
+            <properties>
+                <ai.profile>keksli</ai.profile>
+            </properties>
+        </profile>
+        <profile>
+            <id>madmax</id>
+            <properties>
+                <ai.profile>madmax</ai.profile>
+            </properties>
+        </profile>
+    </profiles>
 </project>
