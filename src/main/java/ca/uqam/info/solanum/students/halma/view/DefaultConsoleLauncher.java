@@ -32,26 +32,9 @@ public class DefaultConsoleLauncher {
    */
   public static void main(String[] args) {
     // runTp01();
-    runTp03(args);
+    runTp04(args);
   }
 
-  private static void runTp01() {
-    // Set default parameters
-    int baseSize = 3;
-    String[] playerNames = new String[] {"Max", "Maram", "Roman"};
-    // Create a model (read only access) for the provided game parameters
-    ModelFactory modelFactory = new StarModelFactory();
-    // TODO: Create this class in YOUR package and import/use it here.
-    ModelReadOnly model = modelFactory.createModel(baseSize, playerNames);
-    // Visualize initial model state
-    boolean useColours = false;
-    TextualVisualizer visualizer = new TextualVisualizer(useColours);
-    System.out.println(visualizer.stringifyModel(model));
-  }
-
-  private static void runTp02() {
-    // Will be released with TP02 instructions.
-  }
 
   private static void runTp03(String[] args) {
     // Parse runtime parameters
@@ -60,11 +43,7 @@ public class DefaultConsoleLauncher {
 
     //trouvez une façon d'interpreter args
     String[] playerNames = {};
-    if (args.length == 4 || args.length == 7) {
-      playerNames = Arrays.copyOfRange(args, 1, args.length);
-    } else {
-      throw new IllegalArgumentException("the number of player should be 3 or 6.");
-    }
+
 
     // Appellez votre implementation "StarModelFactory" ici.
     ModelFactory modelFactory = new StarModelFactory();
@@ -85,11 +64,48 @@ public class DefaultConsoleLauncher {
     System.out.println("GAME OVER!");
   }
 
+  private static void runTp04(String[] args) {
+
+    // Parse runtime parameters
+    int baseSize = Integer.parseInt(args[0]);
+    String[] playerNames = Arrays.copyOfRange(args, 1, args.length);
+    ModelFactory modelFactory = playerNamesToModelFactory(playerNames);
+
+    // Set move selectors (InteractiveMoveSelector for human players,
+    // AI implementing MoveSelector depending on current build profile)
+    MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
+
+    // Initialize controller
+    Controller controller = new ControllerImpl(modelFactory, baseSize, playerNames);
+
+    // Initialize visualizer
+    boolean useColours = true;
+    TextualVisualizer visualizer = new TextualVisualizer(useColours);
+
+    // Proceed until game end
+    while (!controller.isGameOver()) {
+      printAndRequestAndPerformAction(controller, visualizer, moveSelectors);
+    }
+
+    System.out.println(visualizer.stringifyModel(controller.getModel()));
+    System.out.println("GAME OVER!");
+  }
+
+  private static ModelFactory playerNamesToModelFactory(String[] playerNames) {
+    if (playerNames.length == 4 || playerNames.length == 7) {
+     playerNames =
+    } else {
+      throw new IllegalArgumentException("the number of player should be 3 or 6.");
+    }
+    return Arrays.copyOfRange(playerNames, 1, playerNames.length);
+  }
+
   // Plus tard (TP4), quand on utilise des IAs, il y aura des autres
   // "MoveSelectors" qui ne sont pas interactifs mais font leur propre choix.
   private static MoveSelector[] playerNamesToMoveSelectors(String[] playerNames) {
     MoveSelector[] moveSelectors = new MoveSelector[playerNames.length];
     for (int i = 0; i < moveSelectors.length; i++) {
+      if (playerNames != "AI") {}
       moveSelectors[i] = new InteractiveMoveSelector();
     }
     return moveSelectors;
@@ -118,12 +134,7 @@ public class DefaultConsoleLauncher {
     }
     // if more than one move, ask selector
     Move selectedMove = null;
-    if (availableMoves.size() > 1) {
-      selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
-    } else {
-      // If only one move available, directly apply it.
-      selectedMove = availableMoves.getFirst();
-    }
+    selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
     System.out.println(visualizer.getChoseMoveAnnouncement(selectedMove, currentPlayer));
     // Perform selected action:
     controller.performMove(selectedMove);

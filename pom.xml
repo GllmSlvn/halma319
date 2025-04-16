@@ -47,14 +47,14 @@
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmainterfaces</artifactId>
-            <version>f25-1.5</version>
+            <version>f25-1.6</version>
         </dependency>
 
         <!-- Provided abstract tests, as TEST scoped dependency -->
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmatests</artifactId>
-            <version>f25-1.6-tp3-regressed</version>
+            <version>f25-1.6-tp4-regressed</version>
             <scope>test</scope>
         </dependency>
 
@@ -225,6 +225,24 @@
                             <sourceFile>${project.build.directory}/Halma-jar-with-dependencies.jar</sourceFile>
                             <destinationFile>${project.build.directory}/halma.jar</destinationFile>
                         </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Mutation test report-->
+            <!-- HTML report available at:  target/pit-reports/index.html  -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.17.1</version>
+                <executions>
+                    <execution>
+                        <id>pit-report</id>
+                        <!-- optional, this example attached the goal into mvn test phase -->
+                        <phase>test</phase>
+                        <goals>
+                            <goal>mutationCoverage</goal>
+                        </goals>
                     </execution>
                 </executions>
             </plugin>
