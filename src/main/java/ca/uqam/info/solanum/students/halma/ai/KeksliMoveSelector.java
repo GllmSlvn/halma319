@@ -6,10 +6,21 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Classe de sélection de coups pour l'IA Keksli.
+ * Move selection class for the Keksli AI.
  */
 public class KeksliMoveSelector implements MoveSelector {
+  /**
+   * Default constructor for KeksliMoveSelector.
+   */
+  public KeksliMoveSelector() {
+  }
 
+  /**
+   * Selects the best possible move from the provided list.
+   *
+   * @param allPossibleMoves the list of all possible moves
+   * @return the best selected move, or {@code null} if no move is available
+   */
   @Override
   public Move selectMove(List<Move> allPossibleMoves) {
     Collections.sort(allPossibleMoves);

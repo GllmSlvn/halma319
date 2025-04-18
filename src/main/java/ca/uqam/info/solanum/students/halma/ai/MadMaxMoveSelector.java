@@ -7,12 +7,16 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Classe de sélection de coups pour l'IA MadMax.
+ * Move selection class for the MadMax AI.
  */
 public class MadMaxMoveSelector implements MoveSelector {
   private Random randomNumberGenerator;
   private static final int SEED = 42;
 
+  /**
+   * MadMaxMoveSelector default constructor.
+   * Initializes the random number generator with a default seed.
+   */
   public MadMaxMoveSelector() {
     initializeRandomNumberGenerator(SEED);
   }
@@ -21,6 +25,7 @@ public class MadMaxMoveSelector implements MoveSelector {
    * Provides a random number between 0 and the provided value (exclusive).
    *
    * @param upperBoundExcluded as the maximum value that is guaranteed not to be reached.
+   * @return a random integer between 0 (inclusive) and upperBoundExcluded (exclusive)
    */
   public int pickRandomAction(int upperBoundExcluded) {
     return Math.abs(randomNumberGenerator.nextInt()) % upperBoundExcluded;
@@ -29,13 +34,19 @@ public class MadMaxMoveSelector implements MoveSelector {
   /**
    * Initialize seeded random number generator. Each game test-run of two competing MadMax players
    * should use a different seed.
+   *
+   * @param seed la graine pour initialiser le générateur de nombres aléatoires
    */
   public void initializeRandomNumberGenerator(int seed) {
-    // For seed 42, will always generate:
-    // -1170105035 234785527 -1360544799 205897768 ...
     randomNumberGenerator = new Random(seed);
   }
 
+  /**
+   * Selects a random move from the list of possible moves.
+   *
+   * @param allPossibleMoves the list of all possible moves
+   * @return the randomly selected move, or {@code null} if no move is available
+   */
   @Override
   public Move selectMove(List<Move> allPossibleMoves) {
     Collections.sort(allPossibleMoves);
