@@ -144,6 +144,7 @@
                     <excludes>
                         <!-- ignore view package -->
                         <exclude>**/view/*</exclude>
+                        <exclude>**/ai/*</exclude>
                     </excludes>
                 </configuration>
                 <executions>
@@ -183,7 +184,7 @@
                     </execution>
                 </executions>
             </plugin>
-	    <!-- MAVEN ASSEMBLY PLUGIN ICI -->
+            <!-- MAVEN ASSEMBLY PLUGIN ICI -->
             <plugin>
                 <artifactId>maven-assembly-plugin</artifactId>
                 <executions>
@@ -278,9 +279,8 @@
             </plugin>
         </plugins>
     </build>
-
-
     <profiles>
+
         <profile>
             <id>keksli</id>
             <properties>
@@ -290,7 +290,7 @@
         <profile>
             <id>madmax</id>
             <properties>
-                <ai.profile>madmax</ai.profile>
+                <ai.profile>AI</ai.profile>
             </properties>
         </profile>
     </profiles>
