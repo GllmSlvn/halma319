@@ -20,22 +20,22 @@ Ce projet permet de jouer contre d'autre joueurs humain ou contre une IA.
 
 * Cloner le dépôt
 ```bash
-   git clone https://gitlab.info.uqam.ca/inf2050/2025-hiver/halma319.git
+git clone https://gitlab.info.uqam.ca/inf2050/2025-hiver/halma319.git
   ```
 * Compiler et lancer selon le nombre de joueur désiré et le type (humain ou IA)
 ```bash
-    mvn exec:java "-Dexec.args=1 Max Quentin Hafedh"
-    java -jar target/halma.jar 1 Max Quentin Hafedh
+mvn exec:java "-Dexec.args=1 Max Quentin Hafedh"
+java -jar target/halma.jar 1 Max Quentin Hafedh
   ```
 * Avec IA
 ```bash
-     mvn exec:java "-Dexec.args=1 AI Quentin Hafedh"
-     java -jar target/halma.jar 1 AI Quentin Hafedh
+mvn exec:java "-Dexec.args=1 AI Quentin Hafedh"
+java -jar target/halma.jar 1 AI Quentin Hafedh
   ```
 * Avec Profils
 ```bash
-    mvn exec:java -Pkeksli "-Dexec.args=2 Max AI Ryan Hafedh Maram Roman"
-    java -jar target/halma.jar 2 Max AI Ryan Hafedh Maram Roman
+mvn exec:java -Pkeksli "-Dexec.args=2 Max AI Ryan Hafedh Maram Roman"
+java -jar target/halma.jar 2 Max AI Ryan Hafedh Maram Roman
 ```
 
 ## Architecture du projet
