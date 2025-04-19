@@ -12,9 +12,7 @@ import ca.uqam.info.solanum.students.halma.ai.MadMaxMoveSelector;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 
@@ -34,6 +32,7 @@ public class DefaultConsoleLauncher {
    * @param args no arguments required.
    */
   public static void main(String[] args) {
+
     runTp04(args);
   }
 
@@ -98,22 +97,20 @@ public class DefaultConsoleLauncher {
     // Retrieve and visualize model
     System.out.println(visualizer.stringifyModel(controller.getModel()));
     // Print all possibles action:
+    System.out.println(visualizer.getCurrentPlayerAnnouncement(controller.getModel()));
+    System.out.println(visualizer.announcePossibleMoves(controller.getPlayerMoves()));
+    // Request action and visualize choice (for current player)
     int currentPlayer = controller.getModel().getCurrentPlayer();
     List<Move> availableMoves = controller.getPlayerMoves();
-    Collections.sort(availableMoves);
-    System.out.println(visualizer.getCurrentPlayerAnnouncement(controller.getModel()));
-    System.out.println(visualizer.announcePossibleMoves(availableMoves));
-    // Request action and visualize choice (for current player)
 
-
-    if (availableMoves.isEmpty()) {
-      ((ModelImpl) controller.getModel()).setCurrentPlayer((currentPlayer + 1)
-          % controller.getModel().getPlayerNames().length);
-      return;
-    }
     // if more than one move, ask selector
-    Move selectedMove;
-    selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
+    Move selectedMove = null;
+    if (availableMoves.size() > 1) {
+      selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
+    } else {
+      // If only one move available, directly apply it.
+      selectedMove = availableMoves.getFirst();
+    }
     System.out.println(visualizer.getChoseMoveAnnouncement(selectedMove, currentPlayer));
     // Perform selected action:
     controller.performMove(selectedMove);
