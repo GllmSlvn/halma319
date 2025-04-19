@@ -14,6 +14,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
+import static org.junit.Assert.assertNull;
 
 public class StarControllerTest extends AbstractControllerTest {
   private ControllerImpl controller;
@@ -85,6 +86,16 @@ public class StarControllerTest extends AbstractControllerTest {
     model.occupyField(0, invalidOrigin);
     Move invalidMove = new Move(invalidOrigin, invalidTarget, false);
     controller.performMove(invalidMove);
+  }
+
+  @Test
+  public void testPerformMove_NullMove_ShouldSkipToNextPlayer() {
+    int initialPlayer = model.getCurrentPlayer();
+    controller.performMove(null);
+    int nextPlayer = model.getCurrentPlayer();
+    assertNotEquals("current player should have change", initialPlayer, nextPlayer);
+    List<Move> nextMoves = controller.getPlayerMoves();
+    assertFalse("next player should have available moves", nextMoves.isEmpty());
   }
 
   @Test

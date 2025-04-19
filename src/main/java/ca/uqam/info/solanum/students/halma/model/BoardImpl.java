@@ -161,9 +161,9 @@ public class BoardImpl implements Board {
       case 0 -> isLeftZone(field, centerX);
       case 1 -> isTopRightZone(field, centerX, centerY);
       case 2 -> isBottomRightZone(field, centerX, centerY);
-      case 3 -> isTopLeftZone(field, centerX, centerY);
-      case 4 -> isRightZone(field, centerX);
-      case 5 -> isBottomLeftZone(field, centerX, centerY);
+      case 3 -> isRightZone(field, centerX);
+      case 4 -> isBottomLeftZone(field, centerX, centerY);
+      case 5 -> isTopLeftZone(field, centerX, centerY);
       default -> false;
     };
   }
@@ -203,7 +203,8 @@ public class BoardImpl implements Board {
 
   @Override
   public Set<Field> getTargetFieldsForPlayer(int player) {
-    int[] goalMapping = {4, 5, 3, 2, 0, 1};
+    //int[] goalMapping = {4, 5, 3, 2, 0, 1};
+    int[] goalMapping = {3, 4, 5, 0, 1, 2};
     return getHomeFieldsForPlayer(goalMapping[player]);
   }
 

@@ -153,11 +153,7 @@ public class DefaultConsoleLauncher {
     // Request action and visualize choice (for current player)
     int currentPlayer = controller.getModel().getCurrentPlayer();
     List<Move> availableMoves = controller.getPlayerMoves();
-    if (availableMoves.isEmpty()) {
-      ((ModelImpl) controller.getModel()).setCurrentPlayer((currentPlayer + 1)
-          % controller.getModel().getPlayerNames().length);
-      return;
-    }
+
     // if more than one move, ask selector
     Move selectedMove = null;
     if (availableMoves.size() > 1) {

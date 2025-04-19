@@ -7,6 +7,7 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -40,17 +41,28 @@ public class ControllerImpl implements Controller {
 
   @Override
   public List<Move> getPlayerMoves() {
-    Set<Move> moves = new HashSet<>();
-    int currentPlayer = model.getCurrentPlayer();
-    Set<Field> playerPositions = model.getPlayerFields(currentPlayer);
-    if (isJumping && lastJumpedPiece != null) {
-      addJumpMove(moves);
-    } else {
-      for (Field origin : playerPositions) {
-        checkNeighbourJump(origin, moves, currentPlayer);
+    List<Move> moves;
+
+    do {
+      Set<Move> moveSet = new HashSet<>();
+      int currentPlayer = model.getCurrentPlayer();
+      Set<Field> playerPositions = model.getPlayerFields(currentPlayer);
+
+      if (isJumping && lastJumpedPiece != null) {
+        addJumpMove(moveSet);
+      } else {
+        for (Field origin : playerPositions) {
+          checkNeighbourJump(origin, moveSet, currentPlayer);
+        }
       }
-    }
-    return new ArrayList<>(moves);
+
+      moves = new ArrayList<>(moveSet);
+      if (moves.isEmpty()) {
+        model.setCurrentPlayer((currentPlayer + 1) % model.getPlayerNames().length);
+      }
+    } while (moves.isEmpty());
+    Collections.sort(moves);
+    return moves;
   }
 
   private void checkNeighbourJump(Field origin, Set<Move> moves, int currentPlayer) {
@@ -89,18 +101,30 @@ public class ControllerImpl implements Controller {
 
   @Override
   public void performMove(Move move) {
+    if (move == null) {
+      int nextPlayer = (model.getCurrentPlayer() + 1) % model.getPlayerNames().length;
+      model.setCurrentPlayer(nextPlayer);
+      return;
+    }
+
     model.clearField(move.origin());
     model.occupyField(model.getCurrentPlayer(), move.target());
+
+    if (isJumping && move.origin().equals(move.target())) {
+      previousJumpOrigin = null;
+      lastJumpedPiece = null;
+      isJumping = false;
+      model.setCurrentPlayer((model.getCurrentPlayer() + 1) % model.getPlayerNames().length);
+      return;
+    }
+
     if (move.jump()) {
       previousJumpOrigin = move.origin();
       lastJumpedPiece = move.target();
       Set<Move> possibleJumps = new HashSet<>();
       generateJumps(possibleJumps, lastJumpedPiece);
       if (possibleJumps.isEmpty()) {
-        previousJumpOrigin = null;
-        lastJumpedPiece = null;
-        isJumping = false;
-        model.setCurrentPlayer((model.getCurrentPlayer() + 1) % model.getPlayerNames().length);
+        isJumping = true;
       } else {
         isJumping = true;
       }
@@ -114,16 +138,14 @@ public class ControllerImpl implements Controller {
 
   @Override
   public boolean isGameOver() {
-    boolean gameOver = false;
     for (int player = 0; player < model.getPlayerNames().length; player++) {
       Set<Field> playerFields = model.getPlayerFields(player);
       Set<Field> targetFields = model.getBoard().getTargetFieldsForPlayer(player);
       if (playerFields.equals(targetFields)) {
-        gameOver = true;
-        break;
+        return true;
       }
     }
-    return gameOver;
+    return false;
   }
 
   /**
