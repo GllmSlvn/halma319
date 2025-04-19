@@ -19,17 +19,24 @@ Ce projet permet de jouer contre d'autre joueurs humain ou contre une IA.
 ### Installation et exécution
 
 * Cloner le dépôt
-   `git clone https://gitlab.info.uqam.ca/inf2050/2025-hiver/halma319.git`
+```bash
+   git clone https://gitlab.info.uqam.ca/inf2050/2025-hiver/halma319.git
+  ```
 * Compiler et lancer selon le nombre de joueur désiré et le type (humain ou IA)
-    * `mvn exec:java "-Dexec.args=1 Max Quentin Hafedh"`
-    * `java -jar target/halma.jar 1 Max Quentin Hafedh`
-    * Avec IA
-    * `mvn exec:java "-Dexec.args=1 AI Quentin Hafedh"`
-    * `java -jar target/halma.jar 1 AI Quentin Hafedh`
-    * Avec Profils
-    * `mvn exec:java -Pkeksli "-Dexec.args=2 Max AI Ryan Hafedh Maram Roman"`
-    * `java -jar target/halma.jar 2 Max AI Ryan Hafedh Maram Roman`
-
+```bash
+    mvn exec:java "-Dexec.args=1 Max Quentin Hafedh"
+    java -jar target/halma.jar 1 Max Quentin Hafedh
+  ```
+* Avec IA
+```bash
+     mvn exec:java "-Dexec.args=1 AI Quentin Hafedh"
+     java -jar target/halma.jar 1 AI Quentin Hafedh
+  ```
+* Avec Profils
+```bash
+    mvn exec:java -Pkeksli "-Dexec.args=2 Max AI Ryan Hafedh Maram Roman"
+    java -jar target/halma.jar 2 Max AI Ryan Hafedh Maram Roman
+```
 
 ## Architecture du projet
 Le projet suit une architecture MVC
@@ -41,9 +48,10 @@ Le projet suit une architecture MVC
 ## Tests et qualité
 
 * Tests unitaires et d'intégration avec JUnit 4.13.1
-`mvn clean test # lance les tests unitaires`
-`mvn clean verify # compile et lance les tests d'intégration`
-
+```bash
+mvn clean test   # lance les tests unitaires
+mvn clean verify # compile et lance les tests d'intégration
+```
 * Couverture du code
   * plugin JaCoCo configuré pour 90% de Couverture
   * conformité à la norme `google_checks.xml`
