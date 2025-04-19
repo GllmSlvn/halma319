@@ -85,6 +85,12 @@
                 </executions>
                 <configuration>
                     <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher</mainClass>
+                    <systemProperties>
+                        <systemProperty>
+                            <key>ai.profile</key>
+                            <value>${ai.profile}</value>
+                        </systemProperty>
+                    </systemProperties>
                 </configuration>
             </plugin>
 
@@ -144,7 +150,7 @@
                     <excludes>
                         <!-- ignore view package -->
                         <exclude>**/view/*</exclude>
-                        <exclude>**/ai/*</exclude>
+                       <!-- <exclude>**/ai/*</exclude>-->
                     </excludes>
                 </configuration>
                 <executions>
@@ -280,18 +286,21 @@
         </plugins>
     </build>
     <profiles>
-
+        <profile>
+            <id>madmax</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <ai.profile>madmax</ai.profile>
+            </properties>
+        </profile>
         <profile>
             <id>keksli</id>
             <properties>
                 <ai.profile>keksli</ai.profile>
             </properties>
         </profile>
-        <profile>
-            <id>madmax</id>
-            <properties>
-                <ai.profile>AI</ai.profile>
-            </properties>
-        </profile>
+
     </profiles>
 </project>
