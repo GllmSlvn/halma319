@@ -71,28 +71,7 @@
         <finalName>Halma</finalName>
 
         <plugins>
-            <!-- Specify main class for exec goal -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>1.6.0</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>java</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher</mainClass>
-                    <systemProperties>
-                        <systemProperty>
-                            <key>ai.profile</key>
-                            <value>${ai.profile}</value>
-                        </systemProperty>
-                    </systemProperties>
-                </configuration>
-            </plugin>
+
 
             <!-- Plugin to refuse build in case of checkstyle violations-->
             <!-- checkstyle result in : target//checkstyle-result.xml -->
@@ -181,7 +160,7 @@
                                         <limit>
                                             <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>90%</minimum>
+                                            <minimum>91%</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
@@ -190,51 +169,8 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- MAVEN ASSEMBLY PLUGIN ICI -->
-            <plugin>
-                <artifactId>maven-assembly-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>single</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <archive>
-                        <manifest>
-                            <addClasspath>true</addClasspath>
-                            <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher</mainClass>
-                        </manifest>
-                    </archive>
-                    <descriptorRefs>
-                        <descriptorRef>jar-with-dependencies</descriptorRef>
-                    </descriptorRefs>
-                    <finalName>Halma</finalName>
-                    <appendAssemblyId>true</appendAssemblyId>
-                </configuration>
-            </plugin>
 
-            <!-- COPY RENAME PLUGIN ICI -->
-            <plugin>
-                <groupId>com.coderplus.maven.plugins</groupId>
-                <artifactId>copy-rename-maven-plugin</artifactId>
-                <version>1.0.1</version>
-                <executions>
-                    <execution>
-                        <id>rename-file</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>rename</goal>
-                        </goals>
-                        <configuration>
-                            <sourceFile>${project.build.directory}/Halma-jar-with-dependencies.jar</sourceFile>
-                            <destinationFile>${project.build.directory}/halma.jar</destinationFile>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -297,21 +233,149 @@
             </plugin>
         </plugins>
     </build>
+
+
     <profiles>
         <profile>
             <id>madmax</id>
             <activation>
                 <activeByDefault>true</activeByDefault>
             </activation>
-            <properties>
-                <ai.profile>madmax</ai.profile>
-            </properties>
+            <build>
+                <plugins>
+                    <!-- Specify main class for exec goal -->
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>1.6.0</version>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>java</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher</mainClass>
+                        </configuration>
+                    </plugin>
+                    <!-- MAVEN ASSEMBLY PLUGIN ICI -->
+                    <plugin>
+                        <artifactId>maven-assembly-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>single</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <archive>
+                                <manifest>
+                                    <addClasspath>true</addClasspath>
+                                    <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher
+                                    </mainClass>
+                                </manifest>
+                            </archive>
+                            <descriptorRefs>
+                                <descriptorRef>jar-with-dependencies</descriptorRef>
+                            </descriptorRefs>
+                            <finalName>Halma</finalName>
+                            <appendAssemblyId>true</appendAssemblyId>
+                        </configuration>
+                    </plugin>
+                    <!-- COPY RENAME PLUGIN ICI -->
+                    <plugin>
+                        <groupId>com.coderplus.maven.plugins</groupId>
+                        <artifactId>copy-rename-maven-plugin</artifactId>
+                        <version>1.0.1</version>
+                        <executions>
+                            <execution>
+                                <id>rename-file</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>rename</goal>
+                                </goals>
+                                <configuration>
+                                    <sourceFile>${project.build.directory}/Halma-jar-with-dependencies.jar</sourceFile>
+                                    <destinationFile>${project.build.directory}/halma.jar</destinationFile>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                </plugins>
+            </build>
         </profile>
+
         <profile>
             <id>keksli</id>
-            <properties>
-                <ai.profile>keksli</ai.profile>
-            </properties>
+            <build>
+                <plugins>
+                    <!-- Specify main class for exec goal -->
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>1.6.0</version>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>java</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <mainClass>ca.uqam.info.solanum.students.halma.view.KeksliConsoleLauncher</mainClass>
+                        </configuration>
+                    </plugin>
+                    <!-- MAVEN ASSEMBLY PLUGIN ICI -->
+                    <plugin>
+                        <artifactId>maven-assembly-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>single</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <archive>
+                                <manifest>
+                                    <addClasspath>true</addClasspath>
+                                    <mainClass>ca.uqam.info.solanum.students.halma.view.KeksliConsoleLauncher</mainClass>
+                                </manifest>
+                            </archive>
+                            <descriptorRefs>
+                                <descriptorRef>jar-with-dependencies</descriptorRef>
+                            </descriptorRefs>
+                            <finalName>Halma</finalName>
+                            <appendAssemblyId>true</appendAssemblyId>
+                        </configuration>
+                    </plugin>
+                    <!-- COPY RENAME PLUGIN ICI -->
+                    <plugin>
+                        <groupId>com.coderplus.maven.plugins</groupId>
+                        <artifactId>copy-rename-maven-plugin</artifactId>
+                        <version>1.0.1</version>
+                        <executions>
+                            <execution>
+                                <id>rename-file</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>rename</goal>
+                                </goals>
+                                <configuration>
+                                    <sourceFile>${project.build.directory}/Halma-jar-with-dependencies.jar</sourceFile>
+                                    <destinationFile>${project.build.directory}/halma.jar</destinationFile>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                </plugins>
+            </build>
         </profile>
 
     </profiles>
