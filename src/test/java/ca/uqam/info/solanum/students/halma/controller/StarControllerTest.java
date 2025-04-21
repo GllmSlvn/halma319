@@ -1,6 +1,7 @@
 package ca.uqam.info.solanum.students.halma.controller;
 
 import ca.uqam.info.solanum.inf2050.f24halma.controller.AbstractControllerTest;
+import ca.uqam.info.solanum.inf2050.f24halma.controller.AbstractStarControllerTest;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
@@ -16,7 +17,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 import static org.junit.Assert.assertNull;
 
-public class StarControllerTest extends AbstractControllerTest {
+public class StarControllerTest extends AbstractStarControllerTest {
   private ControllerImpl controller;
   private ModelImpl model;
 
@@ -28,12 +29,14 @@ public class StarControllerTest extends AbstractControllerTest {
 
   @Override
   public Controller getControllerForMinimalImplementingShape() {
-    return getController(5, new String[] {"J1", "J2", "J3"});
+    return getController(1, new String[] {"J1", "J2", "J3"});
+    //return getController(5, new String[] {"J1", "J2", "J3"});
   }
 
   @Override
   public Controller getControllerForDefaultImplementingShape() {
-    return getController(8, new String[] {"J1", "J2", "J3"});
+    return getController(2, new String[] {"J1", "J2", "J3"});
+    //return getController(8, new String[] {"J1", "J2", "J3"});
   }
 
   @Before

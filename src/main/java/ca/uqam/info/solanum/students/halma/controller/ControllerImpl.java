@@ -62,6 +62,7 @@ public class ControllerImpl implements Controller {
       }
     } while (moves.isEmpty());
     Collections.sort(moves);
+    //moves = new ArrayList<>(new HashSet<>(moves));
     return moves;
   }
 
@@ -107,8 +108,12 @@ public class ControllerImpl implements Controller {
       return;
     }
 
-    model.clearField(move.origin());
-    model.occupyField(model.getCurrentPlayer(), move.target());
+    if (getPlayerMoves().contains(move)) {
+      model.clearField(move.origin());
+      model.occupyField(model.getCurrentPlayer(), move.target());
+    } else {
+      throw new RuntimeException();
+    }
 
     if (isJumping && move.origin().equals(move.target())) {
       previousJumpOrigin = null;
