@@ -1,11 +1,15 @@
 package ca.uqam.info.solanum.students.halma.model;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
+
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyException;
 import org.junit.Before;
 import org.junit.Test;
-import static org.junit.Assert.*;
 
 public class ModelImplTest {
   private ModelImpl model;
@@ -127,4 +131,12 @@ public class ModelImplTest {
   public void testImpossibleNegativeCurrentPlayer() {
     model.setCurrentPlayer(-1);
   }
+
+  @Test(
+      expected = ModelAccessConsistencyException.class
+  )
+  public void testImpossiblePositiveCurrentPlayer() {
+    model.setCurrentPlayer(2);
+  }
 }
+
