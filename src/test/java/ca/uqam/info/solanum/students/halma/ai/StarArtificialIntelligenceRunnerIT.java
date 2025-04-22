@@ -45,14 +45,16 @@ public class StarArtificialIntelligenceRunnerIT extends
   }
 
   @Test
-  public void hexaKeksliSmallStarTest() {
+  public void keksliVsTwoMadMaxSmallStarTest() {
     int baseSize = 1;
-    String[] players = new String[]{"0", "1", "2", "3", "4", "5"};
+    String[] players = new String[]{"0", "1", "2"};
     ModelFactory modelFactory = this.getModelFactory();
     Controller controller = this.getHalmaController(modelFactory, baseSize, players);
-    MoveSelector[] artificialIntelligences = new MoveSelector[]{this.getKeksli(), this.getKeksli(), this.getKeksli(), this.getKeksli(), this.getKeksli(), this.getKeksli()};
-    boolean printAllTraces = true;
-    this.competeArtificialIntelligences(controller, artificialIntelligences, 25, true, this.isWithTraces());
-  }
 
+    MoveSelector[] artificialIntelligences = new MoveSelector[]{
+        this.getKeksli(), this.getMadMax(42), this.getMadMax(42)
+    };
+
+    this.competeArtificialIntelligences(controller, artificialIntelligences, 23, true, this.isWithTraces());
+  }
 }

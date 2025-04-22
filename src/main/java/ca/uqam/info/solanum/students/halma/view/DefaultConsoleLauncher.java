@@ -88,7 +88,13 @@ public class DefaultConsoleLauncher {
     List<Move> availableMoves = controller.getPlayerMoves();
     // if more than one move, ask selector
     Move selectedMove = null;
-    selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
+    if (availableMoves.size() > 1) {
+      selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
+    } else {
+      // If only one move available, directly apply it.
+      selectedMove = availableMoves.getFirst();
+    }
+
     System.out.println(visualizer.getChoseMoveAnnouncement(selectedMove, currentPlayer));
     // Perform selected action:
     controller.performMove(selectedMove);
