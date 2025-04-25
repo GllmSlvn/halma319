@@ -1,10 +1,10 @@
 image: maven:3.9.8-amazoncorretto-21
 
 stages:
-    - build
-    - package
-    - verify
-    - deploy
+  - build
+  - package
+  - verify
+  - deploy
 
 check-class-files:
   stage: build
@@ -15,26 +15,26 @@ check-class-files:
 mvn-clean-package:
   stage: package
   script: "mvn clean package -B"
-  
-jacoco-Job:
+
+jacoco-coverage:
   stage: package
   script:
-    - "mvn clean package -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -B"
+    - "mvn clean package -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dpitest.skip=true -B"
     - "cat target/site/jacoco/index.html | grep -o 'Total[^%]*%' | sed 's/<.*>/ /; s/Total/Jacoco Coverage Total:/'"
   coverage: '/Total.*?([0-9]{1,3})%/'
-    
+
 test-mutation:
   stage: package
-  script: "mvn clean package -B"
+  script: "mvn clean package -B -Dcheckstyle.skip=true "
   artifacts:
     when: always
     paths:
       - target/pit-reports/
-      
+
 surefire-job:
   stage: verify
   script:
-    - "mvn clean verify -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -B"
+    - "mvn clean verify -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dpitest.skip=true -B"
   artifacts:
     when: always
     reports:
@@ -44,10 +44,9 @@ surefire-job:
 pages:
   stage: deploy
   script:
-   - "mvn clean package -Dcheckstyle,skip=true -DskipTests -B"
-   - "mv target/apidocs public"
-   - "mv target/halma.jar public"
+    - "mvn clean package -Dcheckstyle.skip=true -DskipTests -Dpitest.skip=true -B"
+    - "mv target/apidocs public"
+    - "mv target/halma.jar public"
   artifacts:
     paths:
       - public
-
