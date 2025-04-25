@@ -71,9 +71,9 @@ public class BoardModelTest {
   public void testHomeFieldsForPlayer4(){
     Set<Field> actualHomeFields = board.getHomeFieldsForPlayer(4);
     Set<Field> expectedHomeFields = new HashSet<>();
-    expectedHomeFields.add(new Field(7, 7));
-    expectedHomeFields.add(new Field(8, 6));
-    expectedHomeFields.add(new Field(7, 5));
+    expectedHomeFields.add(new Field(2, 10));
+    expectedHomeFields.add(new Field(3, 11));
+    expectedHomeFields.add(new Field(2, 12));
     Assert.assertEquals("The returned homeFields was not expected", expectedHomeFields, actualHomeFields);
   }
 
@@ -81,9 +81,9 @@ public class BoardModelTest {
   public void testHomeFieldsForPlayer5(){
     Set<Field> actualHomeFields = board.getHomeFieldsForPlayer(5);
     Set<Field> expectedHomeFields = new HashSet<>();
-    expectedHomeFields.add(new Field(2, 10));
-    expectedHomeFields.add(new Field(3, 11));
-    expectedHomeFields.add(new Field(2, 12));
+    expectedHomeFields.add(new Field(2, 2));
+    expectedHomeFields.add(new Field(3, 1));
+    expectedHomeFields.add(new Field(2, 0));
     Assert.assertEquals("The returned homeFields was not expected", expectedHomeFields, actualHomeFields);
   }
 
