@@ -36,7 +36,7 @@ java -jar <chemin>/halma.jar <grandeur_plateau> <nom_joueur1> <nom_joueur2> ...
 
 * Cloner le dépôt
 ```bash
-git clone https://gitlab.info.uqam.ca/inf2050/2025-hiver/halma319.git
+git clone https://github.com/GllmSlvn/halma319.git
 ```
 * Compiler le logiciel et produire un fichier exécutable `.jar` :
 ```bash
