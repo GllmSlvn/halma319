@@ -16,7 +16,7 @@ Ce projet permet de jouer contre d'autres joueurs humains ou contre une IA.
 * Architecture logicielle basée sur les patrons MVC, Blackboard et Factory
 * Tests unitaires et d'intégration via JUnit 4.13.1
 * Couverture de code assurée avec JaCoCo (90%)
-* Intégration continue configurée avec le pipeline GitLab (.gitlab-ci.yml)
+* Intégration continue configurée avec le pipeline GitLab (.gitlab-ci.yml) et GitHub (.github/workflow/maven.yml)
 
 ## Exigences système
 
@@ -87,8 +87,8 @@ Le projet suit une architecture MVC
 
 ## Développeurs
 
-* Massinissa Aklouche
 * Guillaume Sylvain
+* Massinissa Aklouche
 * Sylvie Valois
 
  
