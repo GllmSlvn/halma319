@@ -235,4 +235,7 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+# Local Maven dependencies
+!libs/**/*.jar
+
 # End of https://www.toptal.com/developers/gitignore/api/maven,java,linux,macos,windows,intellij

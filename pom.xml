@@ -15,13 +15,19 @@
 
     <!-- Add third party repo-->
     <!--    https://gitlab.info.uqam.ca/max/inf2050repo/-/tree/main/public/ca/uqam?ref_type=heads -->
-    <repositories>
+    <!--<repositories>
         <repository>
             <id>Max's third party repo on a UQAM GitLab file server</id>
             <url>https://max.pages.info.uqam.ca/inf2050repo/</url>
         </repository>
-    </repositories>
+    </repositories> -->
 
+    <repositories>
+         <repository>
+            <id>halma-local-repository</id>
+            <url>file://${project.basedir}/libs</url>
+         </repository>
+    </repositories>
 
     <!-- main developer -->
     <developers>
